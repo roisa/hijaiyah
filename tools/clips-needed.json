@@ -4,21 +4,21 @@
   "t": "كَتَبَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "2-6"
+  "h": "2-10"
  },
  {
   "id": "hx-9f9143b7",
   "t": "ذَهَبَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "2-10"
+  "h": "2-6"
  },
  {
   "id": "hx-dad87428",
   "t": "جَلَسَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "2-6"
+  "h": "2-10"
  },
  {
   "id": "hx-d69aa59b",
@@ -32,14 +32,14 @@
   "t": "خَلَقَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "2-10"
+  "h": "2-6"
  },
  {
   "id": "hx-df54a7de",
   "t": "نَصَرَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "2-10"
+  "h": "2-3"
  },
  {
   "id": "hx-2e6faf3f",
@@ -67,7 +67,7 @@
   "t": "صَدَقَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "2-10"
+  "h": "2-4"
  },
  {
   "id": "hx-dba32066",
@@ -81,7 +81,7 @@
   "t": "دَخَلَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "2-6"
+  "h": "2-10"
  },
  {
   "id": "hx-2f40b005",
@@ -95,7 +95,7 @@
   "t": "شَكَرَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "2-5"
+  "h": "2-10"
  },
  {
   "id": "hx-76ddc09f",
@@ -123,35 +123,35 @@
   "t": "كَسَبَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "2-6"
+  "h": "2-10"
  },
  {
   "id": "hx-8240248a",
   "t": "حَسَدَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "2-5"
+  "h": "2-6"
  },
  {
   "id": "hx-45e66a33",
   "t": "وَقَبَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "2-6"
+  "h": "2-10"
  },
  {
   "id": "hx-694cf7e8",
   "t": "قَالَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "2-10"
+  "h": "2-9"
  },
  {
   "id": "hx-f2312cda",
   "t": "نَامَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "2-10"
+  "h": "2-9"
  },
  {
   "id": "hx-d7792482",
@@ -165,14 +165,14 @@
   "t": "سَارَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "2-10"
+  "h": "2-9"
  },
  {
   "id": "hx-8ea3d18f",
   "t": "زَارَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "2-9"
+  "h": "2-10"
  },
  {
   "id": "hx-55fdb532",
@@ -186,21 +186,21 @@
   "t": "قَامَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "2-10"
+  "h": "2-9"
  },
  {
   "id": "hx-3210abf2",
   "t": "خَافَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "2-9"
+  "h": "2-10"
  },
  {
   "id": "hx-409c890f",
   "t": "طَارَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "2-9"
+  "h": "2-10"
  },
  {
   "id": "hx-bb3796bd",
@@ -228,14 +228,14 @@
   "t": "عَلِمَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "3-11"
+  "h": "3-7"
  },
  {
   "id": "hx-53a98e1a",
   "t": "شَرِبَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "3-7"
+  "h": "3-11"
  },
  {
   "id": "hx-ad728ef6",
@@ -256,21 +256,21 @@
   "t": "حَفِظَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "3-7"
+  "h": "3-11"
  },
  {
   "id": "hx-257e025e",
   "t": "فَرِحَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "3-11"
+  "h": "3-7"
  },
  {
   "id": "hx-9a1858ba",
   "t": "حَسُنَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "3-11"
+  "h": "3-7"
  },
  {
   "id": "hx-08b5eadd",
@@ -305,7 +305,7 @@
   "t": "يَقُولُ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "3-11"
+  "h": "3-10"
  },
  {
   "id": "hx-ef84967b",
@@ -340,7 +340,7 @@
   "t": "سُورَةُ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "3-10"
+  "h": "3-11"
  },
  {
   "id": "hx-d8a4e049",
@@ -382,14 +382,14 @@
   "t": "بَابًا",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "4-9"
+  "h": "4-2"
  },
  {
   "id": "hx-96bd5a2a",
   "t": "كِتَابٍ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "4-2"
+  "h": "4-9"
  },
  {
   "id": "hx-11ada157",
@@ -403,21 +403,21 @@
   "t": "بَابٍ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "4-9"
+  "h": "4-2"
  },
  {
   "id": "hx-0734da70",
   "t": "مِنْ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "4-4"
+  "h": "4-9"
  },
  {
   "id": "hx-4ecbd86e",
   "t": "قُلْ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "4-4"
+  "h": "4-9"
  },
  {
   "id": "hx-7386a03a",
@@ -438,7 +438,7 @@
   "t": "بَلْ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "4-4"
+  "h": "4-9"
  },
  {
   "id": "hx-b126443e",
@@ -466,7 +466,7 @@
   "t": "يَعْلَمُ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "4-4"
+  "h": "4-9"
  },
  {
   "id": "hx-1f8ce9b7",
@@ -480,14 +480,14 @@
   "t": "اِجْلِسْ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "4-4"
+  "h": "4-9"
  },
  {
   "id": "hx-0f6848f1",
   "t": "يَسْمَعُ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "4-9"
+  "h": "4-4"
  },
  {
   "id": "hx-2de19bd5",
@@ -536,21 +536,21 @@
   "t": "لَيْلٌ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "4-8"
+  "h": "4-9"
  },
  {
   "id": "hx-10e0ffcc",
   "t": "يَوْمٌ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "4-8"
+  "h": "4-9"
  },
  {
   "id": "hx-5b83dd1c",
   "t": "زَيْتٌ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "4-8"
+  "h": "4-9"
  },
  {
   "id": "hx-2b117aca",
@@ -571,21 +571,21 @@
   "t": "قُرَيْشٍ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "4-8"
+  "h": "4-9"
  },
  {
   "id": "hx-15a48501",
   "t": "سَوْفَ تَعْلَمُونَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "4-9"
+  "h": "4-8"
  },
  {
   "id": "hx-4cb8bbe7",
   "t": "كَيْفَ فَعَلَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "4-9"
+  "h": "4-8"
  },
  {
   "id": "hx-27ab0aa2",
@@ -599,14 +599,14 @@
   "t": "رَبِّ الْعَالَمِينَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "5-9"
+  "h": "5-2"
  },
  {
   "id": "hx-d4bc0761",
   "t": "إِيَّاكَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "5-9"
+  "h": "5-2"
  },
  {
   "id": "hx-b8d30006",
@@ -620,7 +620,7 @@
   "t": "تَوَّابًا",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "5-9"
+  "h": "5-8"
  },
  {
   "id": "hx-a8a076ea",
@@ -641,7 +641,7 @@
   "t": "فَصَلِّ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "5-2"
+  "h": "5-9"
  },
  {
   "id": "hx-23ee3540",
@@ -655,7 +655,7 @@
   "t": "إِنَّا",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "5-3"
+  "h": "5-9"
  },
  {
   "id": "hx-69bdc182",
@@ -683,49 +683,49 @@
   "t": "فَأَمَّا",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "5-3"
+  "h": "5-9"
  },
  {
   "id": "hx-5e4748f7",
   "t": "الْجِنَّةِ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "5-3"
+  "h": "5-9"
  },
  {
   "id": "hx-873a2a5c",
   "t": "الْخَنَّاسِ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "5-9"
+  "h": "5-3"
  },
  {
   "id": "hx-6f51279f",
   "t": "فَأُمُّهُ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "5-9"
+  "h": "5-3"
  },
  {
   "id": "hx-e06ecb8b",
   "t": "الْحَمْدُ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "5-9"
+  "h": "5-6"
  },
  {
   "id": "hx-f51d5577",
   "t": "الْعَالَمِينَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "5-4"
+  "h": "5-9"
  },
  {
   "id": "hx-20d8a745",
   "t": "الْفَلَقِ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "5-8"
+  "h": "5-9"
  },
  {
   "id": "hx-4299edaf",
@@ -746,28 +746,28 @@
   "t": "الْبَيْتِ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "5-9"
+  "h": "5-6"
  },
  {
   "id": "hx-d8e43677",
   "t": "الْكَوْثَرَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "5-9"
+  "h": "5-8"
  },
  {
   "id": "hx-9bfe06ce",
   "t": "الْقَارِعَةُ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "5-6"
+  "h": "5-4"
  },
  {
   "id": "hx-6c720add",
   "t": "الرَّحِيمِ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "5-5"
+  "h": "5-9"
  },
  {
   "id": "hx-e145e362",
@@ -781,14 +781,14 @@
   "t": "الصَّمَدُ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "5-8"
+  "h": "5-9"
  },
  {
   "id": "hx-c249b616",
   "t": "الصِّرَاطَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "5-6"
+  "h": "5-9"
  },
  {
   "id": "hx-cf4e6106",
@@ -816,7 +816,7 @@
   "t": "قُلْ هُوَ اللَّهُ أَحَدٌ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "5-9"
+  "h": "5-7"
  },
  {
   "id": "hx-245546cc",
@@ -830,7 +830,7 @@
   "t": "نَصْرُ اللَّهِ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "5-9"
+  "h": "5-7"
  },
  {
   "id": "hx-5705c789",
@@ -844,14 +844,14 @@
   "t": "بِسْمِ اللَّهِ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "5-7"
+  "h": "5-9"
  },
  {
   "id": "hx-b708ba54",
   "t": "الْحَمْدُ لِلَّهِ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "5-7"
+  "h": "5-9"
  },
  {
   "id": "hx-0080f0b1",
@@ -1026,21 +1026,21 @@
   "t": "يَوْمَئِذٍ عَنِ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "6-9"
+  "h": "6-2"
  },
  {
   "id": "hx-e0f4a0ee",
   "t": "حَبْلٌ مِنْ مَسَدٍ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "6-9"
+  "h": "6-6"
  },
  {
   "id": "hx-86f79802",
   "t": "أَبِي لَهَبٍ وَتَبَّ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "6-6"
+  "h": "6-9"
  },
  {
   "id": "hx-31947dc0",
@@ -1061,7 +1061,7 @@
   "t": "عِيشَةٍ رَاضِيَةٍ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "6-9"
+  "h": "6-6"
  },
  {
   "id": "hx-94e231f3",
@@ -1075,7 +1075,7 @@
   "t": "لَيُنْبَذَنَّ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "6-6"
+  "h": "6-9"
  },
  {
   "id": "hx-af60d61b",
@@ -1089,7 +1089,7 @@
   "t": "أَنْتُمْ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "6-5"
+  "h": "6-6"
  },
  {
   "id": "hx-363aca8d",
@@ -1103,14 +1103,14 @@
   "t": "عَنْ صَلَاتِهِمْ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "6-5"
+  "h": "6-9"
  },
  {
   "id": "hx-d64b2a0f",
   "t": "مِنْ جُوعٍ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "6-9"
+  "h": "6-6"
  },
  {
   "id": "hx-75df6d46",
@@ -1124,49 +1124,49 @@
   "t": "تَرْمِيهِمْ بِحِجَارَةٍ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "6-9"
+  "h": "6-7"
  },
  {
   "id": "hx-023df5f7",
   "t": "أَطْعَمَهُمْ مِنْ جُوعٍ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "6-7"
+  "h": "6-9"
  },
  {
   "id": "hx-6c8e5bca",
   "t": "وَآمَنَهُمْ مِنْ خَوْفٍ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "6-9"
+  "h": "6-7"
  },
  {
   "id": "hx-84e41c2e",
   "t": "عَلَيْهِمْ مُؤْصَدَةٌ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "6-7"
+  "h": "6-9"
  },
  {
   "id": "hx-1339e2a8",
   "t": "لَكُمْ دِينُكُمْ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "6-7"
+  "h": "6-9"
  },
  {
   "id": "hx-a8530060",
   "t": "عَلَيْهِمْ غَيْرِ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "6-7"
+  "h": "6-9"
  },
  {
   "id": "hx-74688bd1",
   "t": "أَلَمْ تَرَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "6-7"
+  "h": "6-9"
  },
  {
   "id": "hx-b4f4fc39",
@@ -1218,22 +1218,8 @@
   "h": "2-1"
  },
  {
-  "id": "hx-0c4fc907",
-  "t": "سَلَ",
-  "lang": "ar",
-  "sec": "hijaiyah-game",
-  "h": "2-1"
- },
- {
-  "id": "hx-b492f429",
-  "t": "لَمَ",
-  "lang": "ar",
-  "sec": "hijaiyah-game",
-  "h": "2-1"
- },
- {
-  "id": "hx-51f56e4a",
-  "t": "فَتَ",
+  "id": "hx-8ba977c1",
+  "t": "نَبَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
   "h": "2-1"
@@ -1246,15 +1232,22 @@
   "h": "2-1"
  },
  {
-  "id": "hx-ff5385c2",
-  "t": "هَلَ",
+  "id": "hx-866929e0",
+  "t": "مَعَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
   "h": "2-1"
  },
  {
-  "id": "hx-866929e0",
-  "t": "مَعَ",
+  "id": "hx-0c4fc907",
+  "t": "سَلَ",
+  "lang": "ar",
+  "sec": "hijaiyah-game",
+  "h": "2-1"
+ },
+ {
+  "id": "hx-ff5385c2",
+  "t": "هَلَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
   "h": "2-1"
@@ -1267,15 +1260,22 @@
   "h": "2-1"
  },
  {
-  "id": "hx-8ba977c1",
-  "t": "نَبَ",
+  "id": "hx-51f56e4a",
+  "t": "فَتَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
   "h": "2-1"
  },
  {
-  "id": "hx-e2f9ed0d",
-  "t": "زَرَعَ",
+  "id": "hx-b492f429",
+  "t": "لَمَ",
+  "lang": "ar",
+  "sec": "hijaiyah-game",
+  "h": "2-1"
+ },
+ {
+  "id": "hx-8e6479cd",
+  "t": "رَزَقَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
   "h": "2-7"
@@ -1288,15 +1288,15 @@
   "h": "2-7"
  },
  {
-  "id": "hx-1d578412",
-  "t": "دَرَسَ",
+  "id": "hx-09051e71",
+  "t": "وَعَدَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
   "h": "2-7"
  },
  {
-  "id": "hx-8e6479cd",
-  "t": "رَزَقَ",
+  "id": "hx-1d578412",
+  "t": "دَرَسَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
   "h": "2-7"
@@ -1309,11 +1309,18 @@
   "h": "2-7"
  },
  {
-  "id": "hx-09051e71",
-  "t": "وَعَدَ",
+  "id": "hx-e2f9ed0d",
+  "t": "زَرَعَ",
   "lang": "ar",
   "sec": "hijaiyah-game",
   "h": "2-7"
+ },
+ {
+  "id": "hx-56f1db1c",
+  "t": "نَا",
+  "lang": "ar",
+  "sec": "hijaiyah-game",
+  "h": "2-8"
  },
  {
   "id": "hx-2a1a8227",
@@ -1323,15 +1330,8 @@
   "h": "2-8"
  },
  {
-  "id": "hx-05a317fb",
-  "t": "رَا",
-  "lang": "ar",
-  "sec": "hijaiyah-game",
-  "h": "2-8"
- },
- {
-  "id": "hx-56f1db1c",
-  "t": "نَا",
+  "id": "hx-eb9cd431",
+  "t": "كَا",
   "lang": "ar",
   "sec": "hijaiyah-game",
   "h": "2-9"
@@ -1339,13 +1339,6 @@
  {
   "id": "hx-fddc134f",
   "t": "سَا",
-  "lang": "ar",
-  "sec": "hijaiyah-game",
-  "h": "2-9"
- },
- {
-  "id": "hx-72b0e31c",
-  "t": "قَا",
   "lang": "ar",
   "sec": "hijaiyah-game",
   "h": "2-9"
@@ -1365,39 +1358,25 @@
   "h": "2-9"
  },
  {
-  "id": "hx-eb9cd431",
-  "t": "كَا",
+  "id": "hx-ff98d65d",
+  "t": "صَا",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "2-8"
+  "h": "2-10"
  },
  {
-  "id": "hx-dc206648",
-  "t": "زَا",
+  "id": "hx-72b0e31c",
+  "t": "قَا",
   "lang": "ar",
   "sec": "hijaiyah-game",
   "h": "2-9"
- },
- {
-  "id": "hx-759f345b",
-  "t": "بِي",
-  "lang": "ar",
-  "sec": "hijaiyah-game",
-  "h": "3-9"
  },
  {
   "id": "hx-3c5c0066",
   "t": "قِي",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "3-10"
- },
- {
-  "id": "hx-1be3e93a",
-  "t": "تِي",
-  "lang": "ar",
-  "sec": "hijaiyah-game",
-  "h": "3-9"
+  "h": "3-8"
  },
  {
   "id": "hx-eb57c82e",
@@ -1407,18 +1386,18 @@
   "h": "3-8"
  },
  {
+  "id": "hx-759f345b",
+  "t": "بِي",
+  "lang": "ar",
+  "sec": "hijaiyah-game",
+  "h": "3-9"
+ },
+ {
   "id": "hx-1825874d",
   "t": "لِي",
   "lang": "ar",
   "sec": "hijaiyah-game",
   "h": "3-8"
- },
- {
-  "id": "hx-02cedc00",
-  "t": "نِي",
-  "lang": "ar",
-  "sec": "hijaiyah-game",
-  "h": "3-10"
  },
  {
   "id": "hx-56159284",
@@ -1428,32 +1407,11 @@
   "h": "3-8"
  },
  {
-  "id": "hx-7adaca0f",
-  "t": "تُو",
+  "id": "hx-1be3e93a",
+  "t": "تِي",
   "lang": "ar",
   "sec": "hijaiyah-game",
   "h": "3-9"
- },
- {
-  "id": "hx-1f389ed9",
-  "t": "بُو",
-  "lang": "ar",
-  "sec": "hijaiyah-game",
-  "h": "3-9"
- },
- {
-  "id": "hx-c2e3a161",
-  "t": "لُو",
-  "lang": "ar",
-  "sec": "hijaiyah-game",
-  "h": "3-9"
- },
- {
-  "id": "hx-493139be",
-  "t": "نُو",
-  "lang": "ar",
-  "sec": "hijaiyah-game",
-  "h": "3-11"
  },
  {
   "id": "hx-f70d890a",
@@ -1463,15 +1421,29 @@
   "h": "3-9"
  },
  {
-  "id": "hx-0b315826",
-  "t": "قُو",
+  "id": "hx-02cedc00",
+  "t": "نِي",
   "lang": "ar",
   "sec": "hijaiyah-game",
   "h": "3-10"
  },
  {
-  "id": "hx-439b9bd9",
-  "t": "سُو",
+  "id": "hx-7adaca0f",
+  "t": "تُو",
+  "lang": "ar",
+  "sec": "hijaiyah-game",
+  "h": "3-9"
+ },
+ {
+  "id": "hx-493139be",
+  "t": "نُو",
+  "lang": "ar",
+  "sec": "hijaiyah-game",
+  "h": "3-10"
+ },
+ {
+  "id": "hx-0b315826",
+  "t": "قُو",
   "lang": "ar",
   "sec": "hijaiyah-game",
   "h": "3-9"
@@ -1484,6 +1456,20 @@
   "h": "3-9"
  },
  {
+  "id": "hx-c2e3a161",
+  "t": "لُو",
+  "lang": "ar",
+  "sec": "hijaiyah-game",
+  "h": "3-9"
+ },
+ {
+  "id": "hx-1f389ed9",
+  "t": "بُو",
+  "lang": "ar",
+  "sec": "hijaiyah-game",
+  "h": "3-9"
+ },
+ {
   "id": "hx-f1e23303",
   "t": "رُو",
   "lang": "ar",
@@ -1491,8 +1477,8 @@
   "h": "3-9"
  },
  {
-  "id": "hx-c0120c3a",
-  "t": "دِي",
+  "id": "hx-439b9bd9",
+  "t": "سُو",
   "lang": "ar",
   "sec": "hijaiyah-game",
   "h": "3-10"
@@ -1500,6 +1486,13 @@
  {
   "id": "hx-537b4442",
   "t": "ةُ",
+  "lang": "ar",
+  "sec": "hijaiyah-game",
+  "h": "3-10"
+ },
+ {
+  "id": "hx-291c32fa",
+  "t": "كُو",
   "lang": "ar",
   "sec": "hijaiyah-game",
   "h": "3-10"
@@ -1519,11 +1512,32 @@
   "h": "3-10"
  },
  {
-  "id": "hx-291c32fa",
-  "t": "كُو",
+  "id": "hx-e7b01c60",
+  "t": "تٍ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "3-10"
+  "h": "4-1"
+ },
+ {
+  "id": "hx-dc7a830b",
+  "t": "نًا",
+  "lang": "ar",
+  "sec": "hijaiyah-game",
+  "h": "4-1"
+ },
+ {
+  "id": "hx-2a113a14",
+  "t": "تًا",
+  "lang": "ar",
+  "sec": "hijaiyah-game",
+  "h": "4-1"
+ },
+ {
+  "id": "hx-0a3fba38",
+  "t": "بًا",
+  "lang": "ar",
+  "sec": "hijaiyah-game",
+  "h": "4-1"
  },
  {
   "id": "hx-907205d0",
@@ -1535,20 +1549,6 @@
  {
   "id": "hx-6e0f0c53",
   "t": "نٍ",
-  "lang": "ar",
-  "sec": "hijaiyah-game",
-  "h": "4-1"
- },
- {
-  "id": "hx-e7b01c60",
-  "t": "تٍ",
-  "lang": "ar",
-  "sec": "hijaiyah-game",
-  "h": "4-1"
- },
- {
-  "id": "hx-0a3fba38",
-  "t": "بًا",
   "lang": "ar",
   "sec": "hijaiyah-game",
   "h": "4-1"
@@ -1568,25 +1568,11 @@
   "h": "4-1"
  },
  {
-  "id": "hx-2a113a14",
-  "t": "تًا",
+  "id": "hx-2c57b8c8",
+  "t": "أَرْ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "4-1"
- },
- {
-  "id": "hx-6382b672",
-  "t": "أَدْ",
-  "lang": "ar",
-  "sec": "hijaiyah-game",
-  "h": "4-5"
- },
- {
-  "id": "hx-4e7a90d1",
-  "t": "أَقْ",
-  "lang": "ar",
-  "sec": "hijaiyah-game",
-  "h": "4-5"
+  "h": "4-3"
  },
  {
   "id": "hx-36b04630",
@@ -1596,8 +1582,22 @@
   "h": "4-3"
  },
  {
-  "id": "hx-2c57b8c8",
-  "t": "أَرْ",
+  "id": "hx-47d26b07",
+  "t": "أَلْ",
+  "lang": "ar",
+  "sec": "hijaiyah-game",
+  "h": "4-3"
+ },
+ {
+  "id": "hx-b1067e2c",
+  "t": "أَبْ",
+  "lang": "ar",
+  "sec": "hijaiyah-game",
+  "h": "4-5"
+ },
+ {
+  "id": "hx-650b2789",
+  "t": "أَتْ",
   "lang": "ar",
   "sec": "hijaiyah-game",
   "h": "4-3"
@@ -1610,15 +1610,15 @@
   "h": "4-3"
  },
  {
-  "id": "hx-650b2789",
-  "t": "أَتْ",
+  "id": "hx-4e7a90d1",
+  "t": "أَقْ",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "4-3"
+  "h": "4-5"
  },
  {
-  "id": "hx-b1067e2c",
-  "t": "أَبْ",
+  "id": "hx-6382b672",
+  "t": "أَدْ",
   "lang": "ar",
   "sec": "hijaiyah-game",
   "h": "4-5"
@@ -1638,43 +1638,8 @@
   "h": "4-3"
  },
  {
-  "id": "hx-47d26b07",
-  "t": "أَلْ",
-  "lang": "ar",
-  "sec": "hijaiyah-game",
-  "h": "4-3"
- },
- {
-  "id": "hx-5f70a618",
-  "t": "أَطْ",
-  "lang": "ar",
-  "sec": "hijaiyah-game",
-  "h": "4-5"
- },
- {
-  "id": "hx-bde81eff",
-  "t": "أَجْ",
-  "lang": "ar",
-  "sec": "hijaiyah-game",
-  "h": "4-5"
- },
- {
-  "id": "hx-e3dbff24",
-  "t": "إِدْ",
-  "lang": "ar",
-  "sec": "hijaiyah-game",
-  "h": "4-5"
- },
- {
-  "id": "hx-c464f0b3",
-  "t": "إِجْ",
-  "lang": "ar",
-  "sec": "hijaiyah-game",
-  "h": "4-5"
- },
- {
-  "id": "hx-87d66bfd",
-  "t": "إِبْ",
+  "id": "hx-599d2536",
+  "t": "إِطْ",
   "lang": "ar",
   "sec": "hijaiyah-game",
   "h": "4-5"
@@ -1687,22 +1652,50 @@
   "h": "4-5"
  },
  {
-  "id": "hx-be021507",
-  "t": "لَيْ",
+  "id": "hx-c464f0b3",
+  "t": "إِجْ",
+  "lang": "ar",
+  "sec": "hijaiyah-game",
+  "h": "4-5"
+ },
+ {
+  "id": "hx-bde81eff",
+  "t": "أَجْ",
+  "lang": "ar",
+  "sec": "hijaiyah-game",
+  "h": "4-5"
+ },
+ {
+  "id": "hx-87d66bfd",
+  "t": "إِبْ",
+  "lang": "ar",
+  "sec": "hijaiyah-game",
+  "h": "4-5"
+ },
+ {
+  "id": "hx-e3dbff24",
+  "t": "إِدْ",
+  "lang": "ar",
+  "sec": "hijaiyah-game",
+  "h": "4-5"
+ },
+ {
+  "id": "hx-5f70a618",
+  "t": "أَطْ",
+  "lang": "ar",
+  "sec": "hijaiyah-game",
+  "h": "4-5"
+ },
+ {
+  "id": "hx-4d03d012",
+  "t": "خَوْ",
   "lang": "ar",
   "sec": "hijaiyah-game",
   "h": "4-7"
  },
  {
-  "id": "hx-ab523b75",
-  "t": "بَوْ",
-  "lang": "ar",
-  "sec": "hijaiyah-game",
-  "h": "4-7"
- },
- {
-  "id": "hx-f7aa47b0",
-  "t": "تَيْ",
+  "id": "hx-4fbac4ac",
+  "t": "قَوْ",
   "lang": "ar",
   "sec": "hijaiyah-game",
   "h": "4-7"
@@ -1722,15 +1715,22 @@
   "h": "4-7"
  },
  {
-  "id": "hx-4d03d012",
-  "t": "خَوْ",
+  "id": "hx-689401a3",
+  "t": "لَوْ",
   "lang": "ar",
   "sec": "hijaiyah-game",
   "h": "4-7"
  },
  {
-  "id": "hx-4fbac4ac",
-  "t": "قَوْ",
+  "id": "hx-f7aa47b0",
+  "t": "تَيْ",
+  "lang": "ar",
+  "sec": "hijaiyah-game",
+  "h": "4-7"
+ },
+ {
+  "id": "hx-ab523b75",
+  "t": "بَوْ",
   "lang": "ar",
   "sec": "hijaiyah-game",
   "h": "4-7"
@@ -1743,15 +1743,15 @@
   "h": "4-7"
  },
  {
-  "id": "hx-689401a3",
-  "t": "لَوْ",
+  "id": "hx-be021507",
+  "t": "لَيْ",
   "lang": "ar",
   "sec": "hijaiyah-game",
   "h": "4-7"
  },
  {
-  "id": "hx-800960a8",
-  "t": "أَرَّ",
+  "id": "hx-52b81ddb",
+  "t": "أَكَّ",
   "lang": "ar",
   "sec": "hijaiyah-game",
   "h": "5-1"
@@ -1764,15 +1764,8 @@
   "h": "5-1"
  },
  {
-  "id": "hx-52b81ddb",
-  "t": "أَكَّ",
-  "lang": "ar",
-  "sec": "hijaiyah-game",
-  "h": "5-1"
- },
- {
-  "id": "hx-ed6e2ab2",
-  "t": "أَقَّ",
+  "id": "hx-800960a8",
+  "t": "أَرَّ",
   "lang": "ar",
   "sec": "hijaiyah-game",
   "h": "5-1"
@@ -1785,15 +1778,8 @@
   "h": "5-1"
  },
  {
-  "id": "hx-1fae31eb",
-  "t": "أَسَّ",
-  "lang": "ar",
-  "sec": "hijaiyah-game",
-  "h": "5-1"
- },
- {
-  "id": "hx-44d8d47d",
-  "t": "أَتَّ",
+  "id": "hx-ed6e2ab2",
+  "t": "أَقَّ",
   "lang": "ar",
   "sec": "hijaiyah-game",
   "h": "5-1"
@@ -1806,6 +1792,27 @@
   "h": "5-1"
  },
  {
+  "id": "hx-44d8d47d",
+  "t": "أَتَّ",
+  "lang": "ar",
+  "sec": "hijaiyah-game",
+  "h": "5-1"
+ },
+ {
+  "id": "hx-1fae31eb",
+  "t": "أَسَّ",
+  "lang": "ar",
+  "sec": "hijaiyah-game",
+  "h": "5-1"
+ },
+ {
+  "id": "hx-05a317fb",
+  "t": "رَا",
+  "lang": "ar",
+  "sec": "hijaiyah-game",
+  "h": "2-8"
+ },
+ {
   "id": "hx-90e245a5",
   "t": "لَا",
   "lang": "ar",
@@ -1813,8 +1820,8 @@
   "h": "2-8"
  },
  {
-  "id": "hx-ff98d65d",
-  "t": "صَا",
+  "id": "hx-32675bc6",
+  "t": "خَا",
   "lang": "ar",
   "sec": "hijaiyah-game",
   "h": "2-9"
@@ -1824,25 +1831,18 @@
   "t": "حِي",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "3-11"
+  "h": "3-10"
  },
  {
-  "id": "hx-dc7a830b",
-  "t": "نًا",
+  "id": "hx-c0120c3a",
+  "t": "دِي",
   "lang": "ar",
   "sec": "hijaiyah-game",
-  "h": "4-1"
+  "h": "3-10"
  },
  {
-  "id": "hx-599d2536",
-  "t": "إِطْ",
-  "lang": "ar",
-  "sec": "hijaiyah-game",
-  "h": "4-5"
- },
- {
-  "id": "hx-32675bc6",
-  "t": "خَا",
+  "id": "hx-dc206648",
+  "t": "زَا",
   "lang": "ar",
   "sec": "hijaiyah-game",
   "h": "2-9"
