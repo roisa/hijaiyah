@@ -93,11 +93,22 @@
     return close;
   };
   /* parental gate (Kids Category): a multiplication answered on a keypad — a young child can't guess it (1 in 100) */
+  // the parent lock: a sum a young child can't do, a new one after every wrong answer, and a short wait after 3 misses
+  var gateMiss = 0, gateWait = 0;
   HJ.gate = function (ok) {
-    var a = 3 + Math.floor(Math.random() * 7), b = 4 + Math.floor(Math.random() * 6), ans = String(a * b), typed = "";
+    var a, b, ans, typed = "", q;
+    function newQ() { a = 4 + Math.floor(Math.random() * 6); b = 6 + Math.floor(Math.random() * 4); ans = String(a * b); if (q) q.textContent = t("gateQ", { a: a, b: b }); }
+    newQ();
     HJ.modal(function (p, close) {
       p.appendChild(el("div", "kicker", ic("lock") + " " + esc(t("parents"))));
-      p.appendChild(el("h2", "", esc(t("gateQ", { a: a, b: b }))));
+      q = el("h2", "", esc(t("gateQ", { a: a, b: b }))); p.appendChild(q);
+      var wait = el("p", "gate-wait", ""); p.appendChild(wait);
+      function waiting() {
+        var left = Math.ceil((gateWait - Date.now()) / 1000);
+        if (left > 0) { wait.textContent = t("gateWait", { n: left }); p.classList.add("gate-locked"); setTimeout(waiting, 500); return true; }
+        wait.textContent = ""; p.classList.remove("gate-locked"); return false;
+      }
+      waiting();
       var out = el("div", "gate-out", "&nbsp;"); p.appendChild(out);
       var g = el("div", "gate-keys");
       ["1", "2", "3", "4", "5", "6", "7", "8", "9", "del", "0", "ok"].forEach(function (k) {
@@ -106,7 +117,15 @@
         bt.onclick = function () {
           A.fx.tap();
           if (k === "del") typed = typed.slice(0, -1);
-          else if (k === "ok") { if (typed === ans) { close(); ok(); } else { A.fx.bad(); out.classList.remove("no"); void out.offsetWidth; out.classList.add("no"); typed = ""; } }
+          else if (k === "ok") {
+            if (Date.now() < gateWait) { waiting(); typed = ""; }
+            else if (typed === ans) { gateMiss = 0; close(); ok(); }
+            else {
+              A.fx.bad(); out.classList.remove("no"); void out.offsetWidth; out.classList.add("no"); typed = ""; newQ();
+              if (++gateMiss >= 3) { gateMiss = 0; gateWait = Date.now() + 30000; waiting(); }
+            }
+          }
+          else if (Date.now() < gateWait) { waiting(); return; }
           else if (typed.length < 3) typed += k;
           out.innerHTML = typed ? esc(typed) : "&nbsp;";
         };
@@ -914,6 +933,17 @@
         r.appendChild(n); r.appendChild(y); p.appendChild(r);
       });
     }));
+    // everything this app keeps about the child (name, progress, settings) is removed, and it starts like new
+    g4.appendChild(row(ic("trash"), "red", '<span style="color:#FF3B30">' + esc(t("wipe")) + "</span><small>" + esc(t("wipeSub")) + "</small>", null, function () {
+      HJ.modal(function (p, close) {
+        p.appendChild(el("h2", "", esc(t("wipe"))));
+        p.appendChild(el("p", "", esc(t("wipeQ"))));
+        var r = el("div", "row"), n = el("button", "btn ghost", t("close")), y = el("button", "btn red", ic("trash") + " " + t("wipe"));
+        n.onclick = close; y.onclick = function () { close(); S.wipe(); setTimeout(function () { location.reload(); }, 400); };
+        r.appendChild(n); r.appendChild(y); p.appendChild(r);
+      });
+    }));
+    g4.appendChild(row(ic("globe"), "blue", esc(t("privacyLink")), null, function () { window.open("https://babymo.id/privacy", "_blank"); }));
     sc.appendChild(g4);
     sc.appendChild(el("div", "foot", "Baby Mo Hijaiyah · " + esc(t("privacy"))));
   }
