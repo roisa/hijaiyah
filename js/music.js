@@ -32,12 +32,13 @@
     if (on || !allowed()) return;
     var c = ac(); if (!c) return;
     out = c.createGain(); out.gain.value = .0001; out.connect(c.destination);
-    var dl = c.createDelay(); dl.delayTime.value = .32; var fb = c.createGain(); fb.gain.value = .28; out.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(c.destination);
+    dl = c.createDelay(); dl.delayTime.value = .32; fb = c.createGain(); fb.gain.value = .28; out.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(c.destination);
     on = true; next = c.currentTime + .2; i = 0; mi = 0; mt = 0; bar = 0; timer = setInterval(sched, 100); sched(); level();
   }
   function stop() {
-    if (!on) return; on = false; clearInterval(timer); var o = out, c = ac(); out = null;
-    if (o && c) { o.gain.setTargetAtTime(.0001, c.currentTime, .15); setTimeout(function () { try { o.disconnect(); } catch (e) {} }, 800); }
+    if (!on) return; on = false; clearInterval(timer); var o = out, d = dl, f = fb, c = ac(); out = dl = fb = null;
+    // the echo loop is unplugged too, or every level would leave one running in the sound chip
+    if (o && c) { o.gain.setTargetAtTime(.0001, c.currentTime, .15); setTimeout(function () { [o, d, f].forEach(function (n) { try { n && n.disconnect(); } catch (e) {} }); }, 1600); }
   }
   // duck under every spoken sound
   function wrap(name) {
@@ -50,5 +51,10 @@
     };
   }
   ["say", "talk", "sayNow"].forEach(wrap);
+  var dl = null, fb = null, wasOn = false;
+  // the app went to the background: the tune stops, and comes back if it was playing in a level
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) { wasOn = on; stop(); } else if (wasOn && document.querySelector(".lv-top")) { wasOn = false; play(); }
+  });
   HJ.music = { play: play, stop: stop, sync: function () { if (!allowed()) stop(); } };
 })();

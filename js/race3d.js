@@ -487,7 +487,11 @@
     return {
       fx: function (n3) { try { if (FX[n3]) FX[n3](c.currentTime + .01); } catch (e) {} },
       fast: function (on) { fast = on; },
-      quiet: function (on) { out.gain.setTargetAtTime(on ? 0 : 1, c.currentTime, .05); },
+      quiet: function (on) {        // paused: the engine and the tune really stop (not just muted), and the sound chip rests
+        out.gain.setTargetAtTime(on ? 0 : 1, c.currentTime, .05);
+        if (on) { clearInterval(timer); timer = null; setTimeout(function () { if (!timer) try { c.suspend(); } catch (e) {} }, 200); }
+        else if (!timer) { try { c.resume(); } catch (e) {} next = c.currentTime + .15; timer = setInterval(sched, 70); }
+      },
       speed: function (v) { var t0 = c.currentTime; eo.frequency.setTargetAtTime(55 + v * 75, t0, .12); eo2.frequency.setTargetAtTime(27 + v * 37, t0, .12); eg.gain.setTargetAtTime(ducked ? .008 : .028 + v * .018, t0, .2); },
       music: function (on) { musicOn = on; mg.gain.setTargetAtTime(on && !ducked ? .085 : 0, c.currentTime, .2); },
       duck: function (on) { ducked = on; mg.gain.setTargetAtTime(musicOn ? (on ? .02 : .085) : 0, c.currentTime, .15); },
@@ -589,7 +593,7 @@
     function setCam(k) { camImg.src = hooks.faceOf(k); cam.classList.remove("pop"); void cam.offsetWidth; cam.classList.add("pop"); }
     setCam("mo");
 
-    var g = cv.getContext("2d"), W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
+    var g = cv.getContext("2d"), W = 0, H = 0, dpr = Math.min(innerWidth * innerHeight > 700000 ? 1.5 : 2, window.devicePixelRatio || 1);   // iPad: 1.5× is sharp enough and much cooler
     function size() { var b = stage.getBoundingClientRect(); W = b.width; H = b.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0); }
     size(); window.addEventListener("resize", size);
 
@@ -1123,9 +1127,12 @@
     function frame(now) {
       if (my !== live) return;
       if (!document.body.contains(cv)) { stop(); return; }        // the screen was replaced (not via quit): stop sound, music, listeners
+      // keep the iPad cool: nothing is drawn while paused (the last picture stays), 30 fps outside the race itself
+      if (paused) { last = 0; setTimeout(function () { requestAnimationFrame(frame); }, 200); return; }
+      if (phase !== "race" && last && now - last < 31) { requestAnimationFrame(frame); return; }
       var dt = Math.min(.05, last ? (now - last) / 1000 : 0); last = now;
       FT.push(dt); if (FT.length > 120) FT.shift();
-      if (!lowQ && FT.length >= 90 && tRace > 2) { var avg = FT.reduce(function (x2, y2) { return x2 + y2; }, 0) / FT.length; if (avg > 1 / 40) { lowQ = true; dpr = 1; DRAWN = 110; size(); } }
+      if (!lowQ && FT.length >= 90 && tRace > 2) { var avg = FT.reduce(function (x2, y2) { return x2 + y2; }, 0) / FT.length; if (avg > 1 / 50) { lowQ = true; dpr = 1; DRAWN = 110; size(); } }
       var TS = window.__raceTS || 1;                                   // tests only: run the race faster
       if (!paused && (phase === "race" || phase === "end")) for (var ts = 0; ts < TS; ts++) update(dt);
       g.save();

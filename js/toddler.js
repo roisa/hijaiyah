@@ -136,7 +136,7 @@
       });
       if (!left.length) return finish();
       if (!nudged) { nudged = true; ctx.mo("pose-08", t("paintDots")); A.talk(t("paintDots"), HJ.store.get().lang); }
-      if (!pulseT) { pulseT = 1; (function loop() { if (done || !ctx.alive()) { pulseT = 0; return; } draw(); requestAnimationFrame(loop); })(); }
+      if (!pulseT) { pulseT = 1; var lt = 0; (function loop(now) { if (done || !ctx.alive()) { pulseT = 0; return; } if (!now || now - lt >= 31) { draw(); lt = now || 0; } requestAnimationFrame(loop); })();   /* 30 fps is enough for the pulsing dots */ }
     }
     function finish() {
       done = true; pulseT = 0; draw(true); wrap.classList.add("shine"); A.fx.sparkle(); A.say(it.au); burstAt(wrap, 24); ctx.good();

@@ -872,7 +872,7 @@ html.big .tabbar { max-width: 600px; }
 .bub .ar { font-size: 56px; color: color-mix(in srgb, var(--c) 72%, #1a1030); text-shadow: 0 2px 0 #fff, 0 0 10px rgba(255,255,255,.9); line-height: 1.2; pointer-events: none; }
 .bub.pop { animation: bubPop .3s ease-out forwards !important; }
 @keyframes bubUp { to { transform: translateY(calc(-1 * (min(58vh, 520px) + 200px))); } }
-@keyframes bubSway { 50% { margin-left: 14px; } }
+@keyframes bubSway { 50% { translate: 14px 0; } }   /* translate, not margin: no layout every frame */
 @keyframes bubPop { to { transform: scale(1.5); opacity: 0; } }
 .paint-wrap { width: min(80vw, 330px); aspect-ratio: 1; border-radius: 34px; margin: 6px auto 0; padding: 0; overflow: hidden; position: relative; background: #fff; }
 :root[data-theme="dark"] .paint-wrap { background: #1B2240; }
@@ -1729,7 +1729,7 @@ html.hj-app .lang-pill { width: auto; }
 .screen.race { margin-top: calc(-1 * env(safe-area-inset-top)); }
 /* Mo's home greeting fades away after a few seconds (tap Mo to see it again) */
 .hw-bub { transition: opacity .6s ease; }
-.hw-bub.gone { opacity: 0; pointer-events: none; }
+.hw-bub.gone { opacity: 0; pointer-events: none; animation-play-state: paused; }
 
 /* the big letter card, the speaker button and the "say it twice" dots: cleaner, and right at night too
    (the flat 8px halo turned muddy grey on navy and hid the card's lip; the badge's ring and the grey dots looked off) */
