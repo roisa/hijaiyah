@@ -31,11 +31,9 @@
   /* ---------- sounds that play without a tap (the race calls a letter as an arch comes) ----------
      Phones block <audio> that starts without a tap, so these clips are decoded once and played through the
      (already unlocked) Web Audio context: instant, never blocked, never queued behind Mo's talking. */
-  var bufs = {};
   function buf(t) {
     t = norm(t); var u = clipFor(t), c = ac(); if (!u || !c) return Promise.reject();
-    if (!bufs[u]) bufs[u] = fetch(u).then(function (r) { return r.arrayBuffer(); }).then(function (ab) { return new Promise(function (res, rej) { c.decodeAudioData(ab, res, rej); }); });
-    return bufs[u];
+    return ubuf(u);                                  // one shared cache with the clips below (no clip decoded twice)
   }
   A.preload = function (list) { (list || []).forEach(function (t) { buf(t).catch(function () {}); }); };
   var nowSrc = null;
@@ -74,8 +72,11 @@
   /* Every clip plays through Web Audio once the first tap has unlocked it. iOS blocks an <audio> element that
      starts from a timer (a level intro, "Great!", the race start), and the old fallback then read the line with the
      phone's own voice — on iPhone a woman's voice (Damayanti / Samantha). Web Audio has no such limit. */
-  var ubufs = {};
+  // decoded clips are big (about 190 KB a second), so only the 60 most recently used stay in memory
+  var ubufs = {}, uorder = [], UMAX = 60;
   function ubuf(url) {
+    var at = uorder.indexOf(url); if (at >= 0) uorder.splice(at, 1); uorder.push(url);
+    while (uorder.length > UMAX) delete ubufs[uorder.shift()];
     if (!ubufs[url]) {
       ubufs[url] = fetch(url).then(function (r) { if (!r.ok) throw new Error("audio"); return r.arrayBuffer(); })
         .then(function (ab) { return new Promise(function (res, rej) { ctx.decodeAudioData(ab, res, rej); }); });

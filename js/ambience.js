@@ -51,7 +51,10 @@
     fade(level(), 2); clearTimeout(timer); timer = setTimeout(loop, 1500);
     clearInterval(duckT); duckT = setInterval(function () { if (on) fade(level(), .8); }, 1500);
   }
-  function stop() { if (!on) return; on = false; clearTimeout(timer); clearInterval(duckT); fade(0, .6); }
+  function stop() {
+    if (!on) return; on = false; clearTimeout(timer); clearInterval(duckT); fade(0, .6);
+    setTimeout(function () { if (!on && ctx && ctx.state === "running") ctx.suspend().catch(function () {}); }, 900);   // the breeze loop rests too
+  }
   function sync() { if (setting() && document.visibilityState === "visible") start(); else stop(); }
   // browsers only start audio after a tap: try on every tap until it runs
   document.addEventListener("pointerdown", function () { if (setting() && !on) sync(); else if (ctx && ctx.state === "suspended" && on) ctx.resume().catch(function () {}); }, true);

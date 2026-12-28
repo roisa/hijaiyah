@@ -13,6 +13,8 @@ if (have() < QN) {
 }
 fs.rmSync(dist, { recursive: true, force: true });
 for (const p of ["index.html", "manifest.webmanifest", "css", "js", "assets", "audio"]) fs.cpSync(path.join(root, p), path.join(dist, p), { recursive: true });
+// big brand icons are for the web install / store pages only, not the app bundle
+for (const f of ["assets/brand/icon-buddy-1024.png", "assets/brand/icon-buddy-512.png"]) fs.rmSync(path.join(dist, f), { force: true });
 const ix = path.join(dist, "index.html");
 /* HJ_APP_BUILD gates JS (no CDN, no share links); html.hj-app scopes the app-only CSS overrides
    at the bottom of css/app.css (navbar etc.). Neither exists on the web build, so web changes

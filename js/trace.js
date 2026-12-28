@@ -115,9 +115,18 @@
         var f = sm.pts[idx]; gR.save(); gR.shadowColor = "#FFC93D"; gR.shadowBlur = 14 * dpr; gR.beginPath(); gR.arc(f.x * sc, f.y * sc, 5 * sc, 0, 7); gR.fillStyle = "#FFD54A"; gR.fill(); gR.restore();
       }
     }
-    function loop(now) { if (!ctx.alive()) return; drawRoad(now); requestAnimationFrame(loop); }
+    // the road redraws at 60 fps only while a finger traces, 30 fps otherwise, and rests after 20 s with no touch
+    // (or once the letter is done); a touch or the demo finger wakes it
+    var lastDraw = 0, lastAct = performance.now(), looping = false;
+    function loop(now) {
+      if (!ctx.alive()) { looping = false; return; }
+      if (tracing || now - lastDraw >= 31) { drawRoad(now); lastDraw = now; }
+      if ((finished && now > demoUntil + 1200) || (now - lastAct > 20000 && now > demoUntil)) { looping = false; return; }
+      requestAnimationFrame(loop);
+    }
+    function wake() { lastAct = performance.now(); if (!looping) { looping = true; requestAnimationFrame(loop); } }
 
-    function demo() { if (!strokes[cur] || strokes[cur].kind !== "path") { pulseHint(); return; } demoT = performance.now(); demoUntil = demoT + 1900; }
+    function demo() { wake(); if (!strokes[cur] || strokes[cur].kind !== "path") { pulseHint(); return; } demoT = performance.now(); demoUntil = demoT + 1900; }
     function pulseHint() { wrap.classList.remove("tr-nudge"); void wrap.offsetWidth; wrap.classList.add("tr-nudge"); }
 
     /* ---------- input ---------- */
@@ -144,6 +153,7 @@
     }
     holdTouch(ink); holdTouch(wrap);
     ink.onpointerdown = function (e) {
+      wake();
       if (finished) return; e.preventDefault(); A.unlock();
       try { ink.setPointerCapture(e.pointerId); } catch (x) {}
       var p = pt(e), sk = strokes[cur];
@@ -161,6 +171,7 @@
       else wrongStart(t("traceStart"));
     };
     ink.onpointermove = function (e) {
+      lastAct = performance.now();
       if (!tracing || finished) return;
       var p = pt(e), sk = strokes[cur], sm = sk.sm, ahead = Math.round(16 / (sm.len / (sm.pts.length - 1)));
       var n = near(sm, p, prog - 4, prog + ahead);
@@ -247,7 +258,7 @@
     }
 
     (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () {
-      setTimeout(function () { if (!ctx.alive()) return; setup(); requestAnimationFrame(loop); demo(); }, 60);
+      setTimeout(function () { if (!ctx.alive()) return; setup(); wake(); demo(); }, 60);
     });
   };
 })();

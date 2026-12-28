@@ -3,7 +3,7 @@
    Bump VERSION when shipping changed art or audio (CLAUDE.md rule from Baby Mo). */
 const fs = require("fs"), path = require("path");
 const root = path.join(__dirname, "..");
-const VERSION = "bmh-v106";
+const VERSION = "bmh-v107";
 const dirs = ["css", "js", "assets", "audio/huruf", "audio/extra", "audio/lines", "audio/quran"];
 // audio/extra (Arabic words) and audio/lines (Mo's lines): only their voice.js is precached; the mp3s (hundreds) are
 // cached the first time they play, under their full URL with ?v=, so a new take (?v=rec1) is fetched fresh.
@@ -23,7 +23,18 @@ self.addEventListener("fetch", e => {
   if (/\\/audio\\/(extra|lines)\\/[^/]+\\.mp3$/.test(u.pathname))       // voice clips: cache on first play (exact URL incl. ?v=)
     return e.respondWith(caches.open(CACHE).then(c => c.match(e.request).then(r => r || fetch(e.request).then(res => {
       if (res.ok && res.status === 200) c.put(e.request, res.clone()); return res; }))));
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request)));
+  // the page itself: network first (so an update shows on the next start), the cached copy when offline or slow
+  if (e.request.mode === "navigate" || u.pathname.endsWith("/") || u.pathname.endsWith("/index.html"))
+    return e.respondWith(new Promise(done => {
+      const fall = () => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match("index.html")).then(done);
+      const t = setTimeout(fall, 3000);
+      fetch(e.request).then(res => { clearTimeout(t); if (res.ok) { const cp = res.clone(); caches.open(CACHE).then(c => c.put("index.html", cp)); } done(res); }).catch(() => { clearTimeout(t); fall(); });
+    }));
+  // files with ?v=: the exact version if cached; a newer ?v= than the cache comes from the network (old copy only offline)
+  e.respondWith(caches.match(e.request).then(r => r || (u.search
+    ? fetch(e.request).then(res => { if (res.ok && res.status === 200) { const cp = res.clone(); caches.open(CACHE).then(c => c.put(e.request, cp)); } return res; })
+        .catch(() => caches.match(e.request, { ignoreSearch: true }))
+    : caches.match(e.request, { ignoreSearch: true }).then(r2 => r2 || fetch(e.request)))));
 });
 `);
 console.log("sw.js:", files.length, "files");

@@ -24,9 +24,10 @@
   }
   function stars(n, top, bottom, seed) {
     var s = "", r = seed || 7;
-    for (var i = 0; i < n; i++) { r = (r * 9301 + 49297) % 233280; var x = r / 233280 * W; r = (r * 9301 + 49297) % 233280; var y = top + r / 233280 * (bottom - top);
-      s += i % 4 ? '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (1 + i % 3 * .6) + '" fill="#FFF6D6" class="bgtw" style="animation-delay:-' + (i * .7 % 4).toFixed(1) + 's"/>'
-        : '<path transform="translate(' + x.toFixed(1) + " " + y.toFixed(1) + ')" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z" fill="#FFF1B8" class="bgtw" style="animation-delay:-' + (i * .9 % 4).toFixed(1) + 's"/>'; }
+    // only every 5th star twinkles: the sky still sparkles, with far fewer moving parts for the iPad
+    for (var i = 0; i < n; i++) { var tw = i % 5 ? "" : "bgtw"; r = (r * 9301 + 49297) % 233280; var x = r / 233280 * W; r = (r * 9301 + 49297) % 233280; var y = top + r / 233280 * (bottom - top);
+      s += i % 4 ? '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (1 + i % 3 * .6) + '" fill="#FFF6D6" class="' + tw + '" style="animation-delay:-' + (i * .7 % 4).toFixed(1) + 's"/>'
+        : '<path transform="translate(' + x.toFixed(1) + " " + y.toFixed(1) + ')" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z" fill="#FFF1B8" class="' + tw + '" style="animation-delay:-' + (i * .9 % 4).toFixed(1) + 's"/>'; }
     return s;
   }
   function birds(x, y, c) { return g("bgbirds", '<path d="M' + x + " " + y + " q6 -6 12 0 q6 -6 12 0 M" + (x + 30) + " " + (y - 14) + " q5 -5 10 0 q5 -5 10 0 M" + (x + 14) + " " + (y - 30) + ' q4 -4 8 0 q4 -4 8 0" fill="none" stroke="' + c + '" stroke-width="2.4" stroke-linecap="round"/>'); }
@@ -282,6 +283,7 @@
   set.cheer = function () {
     if (!layer) return; var sc = layer.lastChild; if (!sc || !sc.querySelector(".bgbud")) return;
     sc.classList.remove("cheer"); void sc.offsetWidth; sc.classList.add("cheer");
+    if (HJ.cool) HJ.cool.liven(sc, 4000);              // the still background moves again for a moment
     clearTimeout(cheerT); cheerT = setTimeout(function () { sc.classList.remove("cheer"); }, 1400);
   };
   if (HJ.audio && HJ.audio.fx && HJ.audio.fx.good) { var good0 = HJ.audio.fx.good; HJ.audio.fx.good = function () { try { set.cheer(); } catch (e) {} return good0.apply(this, arguments); }; }
