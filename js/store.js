@@ -79,15 +79,28 @@
       var d = today(); st.miss = st.miss || {}; st.missMeta = st.missMeta || {};
       var m = st.miss[d] = st.miss[d] || {}; m[it.ar] = (m[it.ar] || 0) + 1;
       st.missMeta[it.ar] = { au: it.au, k: it.k, v: it.v, tr: it.tr, t: Date.now() };
+      if (st.hitDays) delete st.hitDays[it.ar];          // missed again: the two good days start over
       var ks = Object.keys(st.miss); if (ks.length > 30) { var f = function (k) { var x = k.split("-"); return +x[0] * 10000 + +x[1] * 100 + +x[2]; }; ks.sort(function (a, b) { return f(a) - f(b); }).slice(0, ks.length - 30).forEach(function (k) { delete st.miss[k]; }); }
       save();
     },
     weak: function (days) {
       var tot = {}, now = new Date(), pr = st.practiced || {};
       for (var i = 0; i < (days || 14); i++) { var d = new Date(now); d.setDate(now.getDate() - i); var m = (st.miss || {})[this.dayKey(d)]; if (m) for (var a in m) tot[a] = (tot[a] || 0) + m[a]; }
-      return Object.keys(tot).filter(function (a) { var mm = (st.missMeta || {})[a]; return mm && !(pr[a] && pr[a] >= mm.t); })
+      // an item stays weak until it is answered right on 2 different days after its last miss
+      var hd = st.hitDays || {};
+      return Object.keys(tot).filter(function (a) { var mm = (st.missMeta || {})[a]; return mm && !((hd[a] || []).length >= 2) && !(pr[a] && pr[a] >= mm.t && (hd[a] || []).length >= 1); })
         .sort(function (a, b) { return tot[b] - tot[a]; }).map(function (a) { var mm = st.missMeta[a]; return { ar: a, au: mm.au, k: mm.k, v: mm.v, tr: mm.tr, n: tot[a] }; });
     },
+    // a review round ended: every weak item in it that was not missed today counts one good day
+    reviewed: function (items, before) {
+      var d = today(), m = (st.miss || {})[d] || {}; st.hitDays = st.hitDays || {};
+      (items || []).forEach(function (x) {
+        if (!x || !x.ar || (m[x.ar] || 0) > ((before || {})[x.ar] || 0)) return;
+        var h = st.hitDays[x.ar] = st.hitDays[x.ar] || []; if (h.indexOf(d) < 0) h.push(d);
+      });
+      save();
+    },
+    missToday: function () { var m = (st.miss || {})[today()] || {}; return JSON.parse(JSON.stringify(m)); },
     // a small per-day log for the parents' weekly report (kept 60 days)
     dayKey: function (d) { return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); },
     logDay: function (d) {
@@ -263,7 +276,7 @@
     allGood: ["Lancar semua!", "All fluent!"], skip: ["Lewati", "Skip"], done: ["Selesai", "Done"],
     great: ["Masya Allah, hebat!", "Masha Allah, great!"], good: ["Bagus!", "Good!"], tryAgain: ["Coba lagi ya!", "Try again!"],
     oops: ["Hampir! Dengarkan lagi", "Almost! Listen again"], levelDone: ["Level selesai!", "Level complete!"],
-    newSticker: ["Stiker baru!", "New sticker!"], fail: ["Hatinya habis… Ayo coba lagi!", "Out of hearts… let's try again!"],
+    newSticker: ["Stiker baru!", "New sticker!"], fail: ["Hatinya habis… Ayo coba lagi!", "Out of hearts… let's try again!"], heartsOut: ["Tidak apa-apa! Kita selesaikan dulu, nanti kita ulang ya.", "That's OK! Let's finish, then we'll practise again."],
     locked: ["Selesaikan level sebelumnya dulu ya", "Finish the level before this one first"], del: ["Hapus", "Delete"], gearCost: ["{n} koin", "{n} coins"], cardN: ["Kartu {n}", "Card {n}"],
     gateQ: ["Untuk Abi & Umi: berapa {a} × {b}?", "For parents: what is {a} × {b}?"],
     settings: ["Pengaturan", "Settings"], childName: ["Nama anak", "Child's name"], language: ["Bahasa", "Language"],

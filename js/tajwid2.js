@@ -34,8 +34,8 @@
   G.tajwidRules = { GROUPS: GROUPS, COL: COL, NAME: NAME };
 
   // what Mo SAYS: the Arabic letters in a line become their names ("ي ن م و" → "ya, nun, mim, wau"); the screen keeps the letters
-  var SAYN = { "ء": ["hamzah", "hamzah"], "ا": ["alif", "alif"], "ه": ["ha", "ha"], "ع": ["'ain", "'ayn"], "ح": ["ha", "ḥa"], "غ": ["ghain", "ghayn"], "خ": ["kha", "kha"],
-    "ي": ["ya", "ya"], "ن": ["nun", "nun"], "م": ["mim", "mim"], "و": ["wau", "waw"], "ل": ["lam", "lam"], "ر": ["ra", "ra"], "ب": ["ba", "ba"], "ق": ["qof", "qaf"], "د": ["dal", "dal"] };
+  var SAYN = { "ء": ["hamzah", "hamzah"], "ا": ["alif", "alif"], "ه": ["ha", "ha"], "ع": ["'ain", "'ayn"], "ح": ["ḥa", "ḥa"], "غ": ["ghoin", "ghayn"], "خ": ["kho", "kha"],
+    "ي": ["ya", "ya"], "ن": ["nun", "nun"], "م": ["mim", "mim"], "و": ["wau", "waw"], "ل": ["lam", "lam"], "ر": ["ro", "ra"], "ب": ["ba", "ba"], "ق": ["qof", "qaf"], "د": ["dal", "dal"] };
   function voiceOf(text, lang) {
     var k = lang === "en" ? 1 : 0;
     return String(text).replace(/[\u0621-\u064A][\u064B-\u0652]*(?:\s+[\u0621-\u064A][\u064B-\u0652]*)*/g, function (m) {

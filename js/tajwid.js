@@ -88,8 +88,8 @@
           } else {
             misses++; m.classList.remove("no"); void m.offsetWidth; m.classList.add("no"); c.classList.add("wobble"); setTimeout(function () { c.classList.remove("wobble"); }, 500);
             say(m, t("notMe")); hint.innerHTML = esc(tr((RULES[k] || {}).hint || "")); hint.className = "mon-hint on";
-            ctx.bad(false, null, null); ctx.mo(null);            // the monsters do the talking here
-            if (misses >= 2) mons.forEach(function (x) { x.classList.toggle("hintme", x.dataset.k === it.b); });
+            ctx.bad(false, it, null); ctx.mo(null);            // the monsters do the talking here
+            if (misses >= 1) mons.forEach(function (x) { x.classList.toggle("hintme", x.dataset.k === it.b); });
           }
         };
       });
@@ -125,6 +125,8 @@
       var it = s.items[i]; spot.innerHTML = "";
       var big = el("div", "rs-big " + (it.quran ? "q" : "")); big.appendChild(HJ.arEl(it)); spot.appendChild(big);
       var w = HJ.voice.widget({ au: it.au, big: true, onDone: function (stars) {
+        // a shaky first reading (1 star) goes to Murajaah, so it comes back until it is read well on 2 days
+        if (stars <= 1 && !got[i]) HJ.store.addMiss(it);
         got[i] = Math.max(got[i] || 0, stars);
         cardEls[i].querySelector(".rs-st").innerHTML = [0, 1, 2].map(function (k) { return HJ.art(k < got[i] ? "star" : "starOff", 14); }).join("");
         cardEls[i].classList.add("read");

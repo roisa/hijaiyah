@@ -398,7 +398,7 @@
           var sl = slots.children[idx]; sl.classList.add("fill"); sl.appendChild(arEl({ ar: o.p })); b.classList.add("used");
           A.fx.good(); A.say(o.p); idx++;
           if (idx === parts.length) { after(ctx, 700, function () { A.say(it.au); ctx.cheer(t("great")); }); after(ctx, 2000, ctx.next); }
-        } else { b.classList.add("no"); setTimeout(function () { b.classList.remove("no"); }, 450); ctx.bad(); }
+        } else { b.classList.add("no"); setTimeout(function () { b.classList.remove("no"); }, 450); ctx.bad(false, it); }
       };
       tiles.appendChild(b);
     });

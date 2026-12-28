@@ -304,11 +304,11 @@
       items.forEach(function (y) { if (o.length < 3 && !o.some(function (z) { return z.ar === y.ar; })) o.push(y); });
       return U.shuffle(o);
     }
-    var steps = [{ type: "intro", mo: "pose-12", say: { id: t("practiceSay"), en: t("practiceSay") } }];
+    var steps = [{ type: "intro", mo: "pose-12", say: { id: t("practiceSay"), en: t("practiceSay") } }], missBefore = S.missToday();
     items.forEach(function (q) { steps.push({ type: "pick", q: q, options: opts(q) }); });
     U.shuffle(items.slice()).slice(0, 3).forEach(function (q) { var o = opts(q); steps.push({ type: "pick", q: q, options: o }); });
     HJ.runLevel({ id: "_practice", kind: "practice", w: 1 }, { steps: steps, noReplay: true, onExit: APP().home, onDone: function () {
-      var s = S.get(); s.practiced = s.practiced || {}; items.forEach(function (x) { s.practiced[x.ar] = Date.now(); }); S.save();
+      var s = S.get(); S.reviewed(items, missBefore);     // one good day for each item answered right
       A().fx.win(); APP().confetti(50); A().talk(t("practiceDone"), s.lang);
       HJ.modal(function (p, close) {
         p.appendChild(APP().moImg("yeyy", "140px")); p.appendChild(el("div", "kicker", esc(t("practiceT")))); p.appendChild(el("h2", "", esc(t("practiceDone"))));

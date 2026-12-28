@@ -180,7 +180,7 @@
             setTimeout(function () { if (ctx.alive()) { round++; show(); } }, 1900);
             return true;
           }
-          A.fx.bad(); setMo("pose-33"); f.classList.remove("no"); void f.offsetWidth; f.classList.add("no"); ctx.bad(true);
+          A.fx.bad(); setMo("pose-33"); f.classList.remove("no"); void f.offsetWidth; f.classList.add("no"); ctx.bad(true, r.q);
           setTimeout(function () { if (ctx.alive()) { setMo("pose-41"); A.say(r.q.au); } }, 700);
           return false;
         }
@@ -213,7 +213,7 @@
           setTimeout(function () { if (ctx.alive()) { round++; show(); } }, 1600);
           return true;
         }
-        A.fx.bad(); sl.classList.remove("no"); void sl.offsetWidth; sl.classList.add("no"); ctx.bad(true); return false;
+        A.fx.bad(); sl.classList.remove("no"); void sl.offsetWidth; sl.classList.add("no"); ctx.bad(true, r.q); return false;
       }
       draggable(p, function (x, y) { for (var i = 0; i < slots.length; i++) if (inside(x, y, slots[i], 10)) return tryOn(slots[i]); return false; }, function () { A.say(r.q.au); return false; });
       slots.forEach(function (sl) { sl.onclick = function () { tryOn(sl); }; });
