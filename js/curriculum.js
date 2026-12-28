@@ -550,7 +550,7 @@
     { type: "rule", pages: [
       { scene: "merge", who: "nun", friend: "م", rule: IDG, say: T("Nuni bertemu ي ن م و: Nuni MASUK ke huruf itu sambil berdengung 2 ketukan. Itu Idgham.", "Nuni meets ي ن م و: Nuni MERGES into it, humming for 2 beats. That is Idgham."), ex: ex(J6NUN, "حَبْلٌ مِنْ مَسَدٍ") },
       { scene: "merge", who: "nun", friend: "ل", rule: IDG, say: T("Bertemu ل atau ر, Nuni juga masuk, tapi TANPA dengung.", "Before ل or ر, Nuni merges too, but WITHOUT a hum."), ex: ex(J6NUN, "يَكُنْ لَهُ") },
-      { scene: "groups", groups: [IDG], say: T("Enam teman Idgham: ya, nun, mim, wau (berdengung), lam dan ra (tanpa dengung).", "Idgham's six friends: ya, nun, mim, waw (with a hum), lam and ra (no hum).") }] },
+      { scene: "groups", groups: [IDG], say: T("Enam teman Idgham: ya, nun, mim, wau (berdengung), lam dan ro (tanpa dengung).", "Idgham's six friends: ya, nun, mim, waw (with a hum), lam and ra (no hum).") }] },
     { type: "friends", rule: IDG, pool: POOL12(IDG, "ء ه ع ح ب ت ش ك ق ف".split(" ")), say: T("Cari keenam teman Idgham!", "Find Idgham's six friends!") },
     hold(2, ex(J6NUN, "حَبْلٌ مِنْ مَسَدٍ"), "hum", HUM2),
     spot(by(J6NUN, IDG).concat(by(J6NUN, IZ).slice(0, 2)), 5),
