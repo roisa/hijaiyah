@@ -86,11 +86,13 @@
       if (state === "rec") { stopFn && stopFn("tap"); return; }
       A.stop(); A.unlock(); state = "rec"; res.innerHTML = ""; w.classList.add("rec"); w.classList.remove("done");
       lbl.textContent = t("micListen"); o.onStart && o.onStart();
+      session("play-and-record");                       // iOS: the mic and the speaker together, only while recording
       navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }).then(function (s) {
         stream = s; var c = ac(), src = c.createMediaStreamSource(s), an = c.createAnalyser(), proc = c.createScriptProcessor(2048, 1, 1);
         an.fftSize = 512; src.connect(an); src.connect(proc); var mute = c.createGain(); mute.gain.value = 0; proc.connect(mute); mute.connect(c.destination);
         var chunks = [], t0 = performance.now(), noise = [], thr = 0.015, spoke = false, lastVoice = 0, voiced = 0, fd = new Uint8Array(an.frequencyBinCount);
         proc.onaudioprocess = function (e) {
+          if (!document.body.contains(w)) return finish("gone");   // the screen was closed while recording: mic off, no playback
           var d = e.inputBuffer.getChannelData(0); chunks.push(new Float32Array(d));
           var s2 = 0; for (var i = 0; i < d.length; i++) s2 += d[i] * d[i]; var r = Math.sqrt(s2 / d.length), now = performance.now() - t0;
           if (now < 300) { noise.push(r); thr = Math.max(0.012, (noise.reduce(function (a, b) { return a + b; }, 0) / noise.length) * 3.2); return; }   // the room's noise
@@ -105,6 +107,8 @@
           if (ended) return; ended = true; cancelAnimationFrame(raf);
           proc.onaudioprocess = null; try { src.disconnect(); proc.disconnect(); } catch (x) {}
           s.getTracks().forEach(function (tk) { tk.stop(); }); stream = null; w.classList.remove("rec"); state = "idle";
+          session("playback");
+          if (why === "gone") return;
           var len = chunks.reduce(function (a, b) { return a + b.length; }, 0), all = new Float32Array(len), off = 0;
           chunks.forEach(function (ch) { all.set(ch, off); off += ch.length; });
           var tr = trim(all.subarray(Math.round(c.sampleRate * 0.25)), c.sampleRate, thr);
@@ -115,10 +119,11 @@
           refClip(o.au).then(function (ref) { show(kid, ref, score(kid, ref)); });
         }
         stopFn = finish;
-      }).catch(function () { state = "idle"; w.classList.remove("rec"); w.classList.add("nomic"); lbl.textContent = t("micBlocked"); });
+      }).catch(function () { session("playback"); state = "idle"; w.classList.remove("rec"); w.classList.add("nomic"); lbl.textContent = t("micBlocked"); });
     }
     function play(rate) { if (!kidBuf) return; A.stop(); var c = ac(), s = c.createBufferSource(); s.buffer = kidBuf; s.playbackRate.value = rate || 1; s.connect(c.destination); s.start(); return new Promise(function (r) { s.onended = r; }); }
     function show(kid, ref, sc) {
+      if (!document.body.contains(w)) return;          // left the screen while Mo was thinking
       w.classList.add("done"); lbl.textContent = t(sc.stars === 3 ? "micGreat" : sc.stars === 2 ? "micGood" : "micTry");
       res.innerHTML = "";
       // Mo's wave and my wave, one above the other
@@ -146,5 +151,6 @@
     return w;
   }
 
+  function session(type) { try { if (navigator.audioSession) navigator.audioSession.type = type; } catch (e) {} }
   HJ.voice = { widget: widget, ok: ok, _score: score, _envelope: envelope, _trim: trim };
 })();

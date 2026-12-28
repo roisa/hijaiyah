@@ -19,5 +19,9 @@ const ix = path.join(dist, "index.html");
    merge into the app without clashing — just rerun npm run ios. */
 fs.writeFileSync(ix, fs.readFileSync(ix, "utf8").replace("<div id=\"app\"></div>",
   "<div id=\"app\"></div>\n<script>window.HJ_APP_BUILD=1;document.documentElement.classList.add(\"hj-app\")</script>"));
-if (have() < QN) console.log(`\n⚠️  WARNING: only ${have()}/${QN} Qur'an recitation files in audio/quran — the Qur'an steps will ask a parent to read.\n    Connect to the internet and run: bash tools/fetch-murottal.sh   (then npm run build:app again)\n`);
+if (have() < QN) {
+  // never ship an app without the recitation: every Qur'an step would ask a parent to read instead
+  console.error(`\n❌ Only ${have()}/${QN} Qur'an recitation files in audio/quran.\n   Connect to the internet and run: bash tools/fetch-murottal.sh   (then npm run ios again)\n   (For a quick test build without them: HJ_NO_MUROTTAL=1 npm run ios)\n`);
+  if (!process.env.HJ_NO_MUROTTAL) process.exit(1);
+}
 console.log("dist/ ready", have() >= QN ? `(murottal ${have()}/${QN} ✓)` : "");

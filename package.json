@@ -2,7 +2,7 @@
   "name": "babymo-hijaiyah",
   "version": "0.1.0",
   "private": true,
-  "description": "Baby Mo Hijaiyah — learn to read hijaiyah up to Al-Qur'an, as a game (web first, then iOS/Android with Capacitor)",
+  "description": "Baby Mo Hijaiyah \u2014 learn to read hijaiyah up to Al-Qur'an, as a game (web first, then iOS/Android with Capacitor)",
   "scripts": {
     "start": "python3 -m http.server 8811",
     "check": "node tools/check-curriculum.js",
@@ -15,5 +15,8 @@
     "@capacitor/cli": "^8.6.2",
     "@capacitor/core": "^8.6.2",
     "@capacitor/ios": "^8.6.2"
+  },
+  "dependencies": {
+    "@capacitor/preferences": "^8.0.2"
   }
 }

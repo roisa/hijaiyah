@@ -8,14 +8,46 @@
   var st;
   function load() {
     try { st = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { st = null; }
-    if (!st) st = JSON.parse(JSON.stringify(DEF));
-    for (var k in DEF) if (st[k] === undefined) st[k] = JSON.parse(JSON.stringify(DEF[k]));
+    if (!st || typeof st !== "object" || Array.isArray(st)) st = JSON.parse(JSON.stringify(DEF));
+    // a damaged or old save: anything missing or of the wrong kind goes back to its default, so nothing crashes later
+    for (var k in DEF) {
+      var dv = DEF[k], sv = st[k], kind = function (v) { return Array.isArray(v) ? "array" : v === null ? "null" : typeof v; };
+      if (sv === undefined || (dv !== null && kind(sv) !== kind(dv))) st[k] = JSON.parse(JSON.stringify(dv));
+      else if (kind(dv) === "object") for (var k2 in dv) if (st[k][k2] === undefined) st[k][k2] = JSON.parse(JSON.stringify(dv[k2]));
+    }
     for (var s in DEF.settings) if (st.settings[s] === undefined) st.settings[s] = DEF.settings[s];
     // same site as the Baby Mo app? reuse the language already chosen there
     if (!st.langChosen) { try { var bm = localStorage.getItem("bm_lang"); if (bm === "id" || bm === "en") { st.lang = bm; st.langChosen = true; } } catch (e) {} }
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  // the app keeps a second copy in the phone's own app storage (Capacitor Preferences): iOS may clear a web view's
+  // storage when the phone runs out of space, and the kids' stars must survive that
+  function prefs() { var C = window.Capacitor; return C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.Preferences; }
+  var backupT = 0, restoring = false;
+  function backup() {
+    var P = prefs(); if (!P || restoring) return;        // never overwrite the copy before it has been checked
+    clearTimeout(backupT); backupT = setTimeout(function () { try { P.set({ key: KEY, value: JSON.stringify(st) }); } catch (e) {} }, 600);
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { console.warn("progress not saved in web storage", e); }
+    backup();
+  }
   load();
+  // web storage empty (first start, or iOS cleared it)? bring the copy back from the app storage
+  (function restore() {
+    var P = prefs(); if (!P) return;
+    var had = false; try { had = !!localStorage.getItem(KEY); } catch (e) {}
+    if (had) { backup(); return; }
+    restoring = true;
+    function done() { restoring = false; backup(); }
+    P.get({ key: KEY }).then(function (r) {
+      if (!r || !r.value) return done();
+      try {
+        var o = JSON.parse(r.value); if (!o || typeof o !== "object") return done();
+        localStorage.setItem(KEY, r.value);
+        if (localStorage.getItem(KEY) === r.value) location.reload(); else done();   // reload only if it really was written back
+      } catch (e) { done(); }
+    }).catch(done);
+  })();
 
   function today() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
   var store = {
@@ -23,6 +55,7 @@
     save: save,
     set: function (k, v) { st[k] = v; save(); },
     setting: function (k, v) { st.settings[k] = v; save(); },
+    wipe: function () { try { localStorage.removeItem(KEY); } catch (e) {} var P = prefs(); if (P) { clearTimeout(backupT); try { P.remove({ key: KEY }); } catch (e) {} } st = JSON.parse(JSON.stringify(DEF)); },
     reset: function () { var keep = { name: st.name, lang: st.lang, langChosen: st.langChosen, settings: st.settings, idv: st.idv }; st = JSON.parse(JSON.stringify(DEF)); Object.assign(st, keep); save(); },
     finish: function (id, stars) {
       var first = !st.stars[id];
@@ -236,7 +269,9 @@
     settings: ["Pengaturan", "Settings"], childName: ["Nama anak", "Child's name"], language: ["Bahasa", "Language"],
     moVoice: ["Mo berbicara", "Mo talks"], sfx: ["Efek suara", "Sound effects"], latin: ["Bantuan huruf latin", "Latin hints"],
     cdn: ["Murottal online (web)", "Online recitation (web)"], unlockAll: ["Buka semua level", "Unlock all levels"],
-    reset: ["Hapus progres", "Reset progress"], resetQ: ["Yakin hapus semua bintang dan stiker?", "Delete all stars and stickers?"],
+    reset: ["Hapus progres", "Reset progress"], wipe: ["Hapus semua data", "Delete all data"],
+    wipeSub: ["Nama, progres dan pengaturan", "Name, progress and settings"], wipeQ: ["Semua data anak di perangkat ini akan dihapus dan aplikasi mulai dari awal. Lanjut?", "Everything this app keeps about your child on this device will be deleted and the app starts fresh. Continue?"],
+    privacyLink: ["Kebijakan privasi", "Privacy policy"], gateWait: ["Tunggu {n} detik ya", "Please wait {n} seconds"], resetQ: ["Yakin hapus semua bintang dan stiker?", "Delete all stars and stickers?"],
     progress: ["Laporan belajar", "Learning report"], curriculum: ["Kurikulum", "Curriculum"], theme: ["Tampilan", "Theme"],
     themeAuto: ["Otomatis", "Auto"], themeLight: ["Terang", "Light"], themeDark: ["Gelap", "Dark"],
     close: ["Tutup", "Close"], streak: ["hari berturut-turut", "days in a row"], stars: ["bintang", "stars"],
