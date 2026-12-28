@@ -118,7 +118,9 @@
   function reviewSteps(lv) {
     var pool = (lv.items || fat(lv.pool, lv.v));
     var st = [S.intro("pose-12", lv.say || T("Waktunya mengulang! Baca pelan-pelan ya.", "Review time! Read slowly."))];
-    for (var i = 0; i < 2; i++) st.push(S.train(lv.mkChain ? lv.mkChain() : randChain(pool, 4)));
+    // warm: meet a few new sounds first (kasrah/dhammah were taught on ba and ta only), one train less to keep it short
+    if (lv.warm) uniqBy(shuffle(pool), function (x) { return x.ar; }).slice(0, lv.warm).forEach(function (x) { st.push(S.learn(x)); });
+    for (var i = 0; i < (lv.warm ? 1 : 2); i++) st.push(S.train(lv.mkChain ? lv.mkChain() : randChain(pool, 4)));
     st.push(S.bridge(pool, null, 5));
     st.push(S.pop(pick(pool), pool));
     st.push(S.pick(pick(pool), pool, 4));
@@ -192,12 +194,13 @@
     J("سُورَةُ", "suurotu", "surat", "surah"), J("جِيدِهَا", "jiidihaa", "lehernya", "her neck")
   ];
   var J4TAN = [
-    W("كِتَابٌ", "kitaabun", "buku", "book"), W("بَيْتٌ", "baitun", "rumah", "house"), W("قَلَمٌ", "qolamun", "pena", "pen"),
+    W("كِتَابٌ", "kitaabun", "buku", "book"), W("وَلَدٌ", "waladun", "anak", "child"), W("قَلَمٌ", "qolamun", "pena", "pen"),
     W("أَسَدٌ", "asadun", "singa", "lion"), W("سَمَكٌ", "samakun", "ikan", "fish"), W("قَمَرٌ", "qomarun", "bulan", "moon"),
     W("جَمَلٌ", "jamalun", "unta", "camel"), W("بَابٌ", "baabun", "pintu", "door"), W("فِيلٌ", "fiilun", "gajah", "elephant"),
-    W("شَمْسٌ", "syamsun", "matahari", "sun"),
-    W("كِتَابًا", "kitaaban", "sebuah buku", "a book"), W("قَلَمًا", "qolaman", "sebuah pena", "a pen"), W("بَيْتًا", "baitan", "sebuah rumah", "a house"),
-    W("كِتَابٍ", "kitaabin", "buku", "book"), W("قَلَمٍ", "qolamin", "pena", "pen"), W("بَيْتٍ", "baitin", "rumah", "house")
+    W("شَجَرٌ", "syajarun", "pohon", "tree"),
+    // only harakat and tanwin here: sukun (بَيْتٌ, شَمْسٌ) comes two levels later
+    W("كِتَابًا", "kitaaban", "sebuah buku", "a book"), W("قَلَمًا", "qolaman", "sebuah pena", "a pen"), W("بَابًا", "baaban", "sebuah pintu", "a door"),
+    W("كِتَابٍ", "kitaabin", "buku", "book"), W("قَلَمٍ", "qolamin", "pena", "pen"), W("بَابٍ", "baabin", "pintu", "door")
   ];
   var J4SUK = [
     W("مِنْ", "min", "dari", "from"), W("قُلْ", "qul", "katakanlah", "say"), W("لَمْ", "lam", "tidak", "did not"), W("هَلْ", "hal", "apakah", "is it"),
@@ -210,14 +213,15 @@
     Q("أَطْعَمَهُمْ", "quraisy", 4, "ath'amahum", "طْ"),
     Q("أَلَمْ يَجْعَلْ", "al-fil", 2, "alam yaj'al", "جْ"),
     Q("لَمْ يَلِدْ وَلَمْ يُولَدْ", "al-ikhlas", 3, "lam yalid wa lam yuulad", "دْ"),
-    Q("الْأَبْتَرُ", "al-kautsar", 3, "al-abtar", "بْ"),
-    Q("الْفَلَقِ", "al-falaq", 1, "al-falaq (berhenti: al-falaq)", "قِ")
+    // no alif-lam or tasydid yet (Book 5): the stop makes the last letter bounce
+    Q("وَمَا كَسَبَ", "al-lahab", 2, "wa maa kasab", "بَ"),
+    Q("إِذَا وَقَبَ", "al-falaq", 3, "idzaa waqab", "بَ")
   ];
   var J4LIN = [
     W("بَيْتٌ", "baitun", "rumah", "house"), W("لَيْلٌ", "lailun", "malam", "night"), W("يَوْمٌ", "yaumun", "hari", "day"),
     W("زَيْتٌ", "zaitun", "minyak", "oil"), W("مَوْزٌ", "mauzun", "pisang", "banana"), Q("مِنْ خَوْفٍ", "quraisy", 4, "min khoufin", "وْ"), Q("قُرَيْشٍ", "quraisy", 1, "quroisyin", "يْ"),
-    Q("وَالصَّيْفِ", "quraisy", 2, "wash-shoifi", "يْ"), Q("سَوْفَ تَعْلَمُونَ", "at-takatsur", 3, "saufa ta'lamuun", "وْ"),
-    Q("يَوْمِ الدِّينِ", "al-fatihah", 4, "yaumid-diin", "وْ"), Q("عَيْنَ الْيَقِينِ", "at-takatsur", 7, "'ainal-yaqiin", "يْ")
+    Q("سَوْفَ تَعْلَمُونَ", "at-takatsur", 3, "saufa ta'lamuun", "وْ"),
+    Q("كَيْفَ فَعَلَ", "al-fil", 1, "kaifa fa'ala", "يْ"), Q("طَيْرًا", "al-fil", 3, "thoiron", "يْ")
   ];
   // Jilid 5 (all from the surahs in js/quran.js, so the text is exact)
   var J5TAS = [
@@ -275,9 +279,9 @@
   var J6MIM = [
     Q("تَرْمِيهِمْ بِحِجَارَةٍ", "al-fil", 4, "tarmiihim biḥijaaroh", "مْ بِ", { b: IKS }),
     Q("أَطْعَمَهُمْ مِنْ جُوعٍ", "quraisy", 4, "ath'amahum min juu'", "مْ مِ", { b: IDM }),
+    Q("وَآمَنَهُمْ مِنْ خَوْفٍ", "quraisy", 4, "wa aamanahum min khouf", "مْ مِ", { b: IDM }), Q("عَلَيْهِمْ مُؤْصَدَةٌ", "al-humazah", 8, "'alaihim mu'shodah", "مْ مُ", { b: IDM }),
     Q("لَكُمْ دِينُكُمْ", "al-kafirun", 6, "lakum diinukum", "مْ دِ", { b: IZS }), Q("عَلَيْهِمْ غَيْرِ", "al-fatihah", 7, "'alaihim ghoiri", "مْ غَ", { b: IZS }),
-    Q("أَلَمْ تَرَ", "al-fil", 1, "alam taro", "مْ تَ", { b: IZS }), Q("أَنْعَمْتَ", "al-fatihah", 7, "an'amta", "مْتَ", { b: IZS }),
-    Q("هُمْ عَنْ", "al-maun", 5, "hum 'an", "مْ عَ", { b: IZS })
+    Q("أَلَمْ تَرَ", "al-fil", 1, "alam taro", "مْ تَ", { b: IZS }), Q("أَنْعَمْتَ", "al-fatihah", 7, "an'amta", "مْتَ", { b: IZS })
   ];
   var MW = "mad-wajib", MJ = "mad-jaiz";
   var J6MAD = [
@@ -423,11 +427,11 @@
   var KI = ["alif","ba","ta","tsa","jim","hha","kho","dal","dzal","ro","zai","sin","syin","shod"], KI2 = ["dhod","tho","zho","ain","ghin","fa","qof","kaf","lam","mim","nun","wau","ha","ya"];
   lvl(w3, { kind: "letters", letters: ["ba", "ta"], pool: KI, v: "i", noTrace: 1, title: "بِ",
     say: T("Garis di BAWAH huruf namanya kasrah. Bunyinya i: bi, ti!", "A line UNDER the letter is kasrah. It sounds i: bi, ti!") });
-  lvl(w3, { kind: "review", pool: KI, v: "i", title: "اِ - صِ" });
-  lvl(w3, { kind: "review", pool: KI2, v: "i", title: "ضِ - يِ" });
+  lvl(w3, { kind: "review", pool: KI, v: "i", warm: 4, title: "اِ - صِ" });
+  lvl(w3, { kind: "review", pool: KI2, v: "i", warm: 4, title: "ضِ - يِ" });
   lvl(w3, { kind: "letters", letters: ["ba", "ta"], pool: KI, v: "u", noTrace: 1, title: "بُ",
     say: T("Tanda seperti koma kecil di ATAS huruf namanya dhammah. Bunyinya u: bu, tu!", "A little curl ON TOP is dhammah. It sounds u: bu, tu!") });
-  lvl(w3, { kind: "review", pool: KI.concat(KI2), v: "u", title: "اُ - يُ" });
+  lvl(w3, { kind: "review", pool: KI.concat(KI2), v: "u", warm: 5, title: "اُ - يُ" });
   var MIX3 = []; ALLK.forEach(function (k) { ["a","i","u"].forEach(function (v) { MIX3.push(syl(k, v)); }); });
   lvl(w3, { kind: "words", title: "بَ بِ بُ", items: shuffle(MIX3).slice(0, 18), nLearn: 0,
     learnFirst: [syl("ba","a"), syl("ba","i"), syl("ba","u")].map(function (x) { x.note = {}; return x; }),
@@ -498,7 +502,7 @@
   lvl(w5, { kind: "sort", title: "الْ", items: J5AL, buckets: BQS, say: T("Bulan atau matahari? Kelompokkan!", "Moon or sun? Sort them!") });
   lvl(w5, { kind: "sort", title: "اللَّهُ", items: J5JAL,
     buckets: [{ k: TAF, label: T("Tebal (tafkhim)", "Full (tafkhim)") }, { k: TAR, label: T("Tipis (tarqiq)", "Light (tarqiq)") }],
-    say: T("Lafaz Allah dibaca tebal setelah a / u, dan tipis setelah i.", "Allah is read full after a / u, and light after i.") });
+    say: T("Lafaz Allah dibaca tebal setelah a / u atau di awal bacaan, dan tipis setelah i.", "Allah is read full after a / u or at the start, and light after i.") });
   lvl(w5, { kind: "waqaf", title: "أَحَدْ", say: T("Waqaf = berhenti. Di akhir ayat, harakat terakhir dimatikan.", "Waqaf = stopping. At the end of a verse, the last vowel goes still.") });
   lvl(w5, { kind: "boss", title: T("Ujian Jilid 5", "Book 5 Test"), items: J5TAS.concat(J5GHU).concat(J5AL), lesson: function () { return [
     S.intro("pose-37", T("Ujian Kota Tasydid! Bismillah!", "Tasydid Town test! Bismillah!")),
@@ -537,9 +541,9 @@
     { type: "rule", pages: [
       { scene: "meet", who: "nun", friend: "خ", rule: IZ, say: T("Nuni bertemu huruf tenggorokan: ء ه ع ح غ خ. Huruf-huruf ini jauh di dalam tenggorokan.", "Nuni meets a throat letter: ء ه ع ح غ خ. These letters live deep in the throat.") },
       { scene: "clear", who: "nun", friend: "خ", rule: IZ, say: T("Karena jauh, Nuni dibaca JELAS, tanpa dengung. Itu namanya Izhar.", "Because they're far away, Nuni is said CLEARLY, no hum. That is Izhar."), ex: ex(J6NUN, "مِنْ خَوْفٍ") },
-      { scene: "groups", groups: [IZ], say: T("Ingat enam teman Izhar: hamzah, ha, 'ain, ha, ghain, kha.", "Remember Izhar's six friends: hamzah, ha, 'ayn, ḥa, ghayn, kha.") }] },
+      { scene: "groups", groups: [IZ], say: T("Ingat enam teman Izhar: hamzah, ha, 'ain, ḥa, ghoin, kho.", "Remember Izhar's six friends: hamzah, ha, 'ayn, ḥa, ghayn, kha.") }] },
     { type: "friends", rule: IZ, pool: POOL12(IZ, "ب ت س ش ك ق ف د ل م".split(" ")), say: T("Cari keenam teman Izhar!", "Find Izhar's six friends!") },
-    spot(by(J6NUN, IZ).concat(by(J6NUN, IKH).slice(0, 2)), 5),
+    spot(by(J6NUN, IZ), 5),                                 // only Izhar here: Ikhfa is taught later
     S.learn(ex(J6NUN, "أَنْعَمْتَ")), S.tashih(by(J6NUN, IZ), READ)]; } });
 
   lvl(w6, { kind: "lesson", title: "مِنْ مَسَدٍ", lesson: function () { return [
@@ -555,7 +559,7 @@
   lvl(w6, { kind: "lesson", title: "لَيُنْبَذَنَّ", lesson: function () { return [
     { type: "rule", pages: [
       { scene: "turn", who: "nun", friend: "ب", rule: IQL, say: T("Nuni bertemu ب: Nuni BERUBAH menjadi bunyi m, sambil berdengung. Itu Iqlab.", "Nuni meets ب: Nuni TURNS INTO an m sound, with a hum. That is Iqlab."), ex: ex(J6NUN, "لَيُنْبَذَنَّ") },
-      { scene: "groups", groups: [IQL], say: T("Teman Iqlab cuma satu: ba. Di mushaf ada mim kecil di atas nun sebagai tanda.", "Iqlab has just one friend: ba. In the mushaf a small mim sits on the nun as a sign.") }] },
+      { scene: "groups", groups: [IQL], say: T("Teman Iqlab cuma satu: ba. Di banyak mushaf, ada mim kecil di atas nun sebagai tandanya.", "Iqlab has just one friend: ba. In many mushafs a small mim sits on the nun as its sign.") }] },
     hold(2, ex(J6NUN, "لَيُنْبَذَنَّ"), "hum", HUM2),
     spot(by(J6NUN, IQL).concat(by(J6NUN, IZ).slice(0, 2), by(J6NUN, IDG).slice(0, 2)), 5),
     S.learn(ex(J6NUN, "لَيُنْبَذَنَّ")), S.tashih(by(J6NUN, IQL).concat(by(J6NUN, IDG).slice(0, 2)), READ)]; } });
@@ -584,7 +588,7 @@
 
   lvl(w6, { kind: "lesson", title: "جَاءَ", lesson: function () { return [
     { type: "rule", pages: [
-      { scene: "stretch", word: "قَالَ", beats: 2, rule: MJ, title: T("Mad: bacaan panjang", "Mad: long vowels"), say: T("Huruf mad membuat bacaan panjang seperti karet ditarik: biasanya 2 ketukan. Qoola!", "A mad letter stretches the sound like a rubber band: usually 2 beats. Qaala!") },
+      { scene: "stretch", word: "قَالَ", beats: 2, title: T("Mad: bacaan panjang", "Mad: long vowels"), say: T("Huruf mad membuat bacaan panjang seperti karet ditarik: biasanya 2 ketukan. Qoola!", "A mad letter stretches the sound like a rubber band: usually 2 beats. Qaala!") },
       { scene: "stretch", word: "جَاءَ", beats: 5, rule: MW, title: T("Mad wajib", "Mad wajib"), say: T("Kalau sesudah mad ada hamzah di KATA YANG SAMA, tarik lebih panjang: 4 sampai 5 ketukan. Itu mad wajib.", "If a hamzah follows the mad in the SAME word, stretch longer: 4 to 5 beats. That is mad wajib."), ex: ex(J6MAD, "إِذَا جَاءَ") },
       { scene: "stretch", word: "يَا أَيُّهَا", beats: 4, rule: MJ, title: T("Mad jaiz", "Mad jaiz"), say: T("Kalau hamzahnya ada di KATA BERIKUTNYA, itu mad jaiz: boleh 2 sampai 5 ketukan, ikuti guru ngajimu.", "If the hamzah is in the NEXT word, that is mad jaiz: 2 to 5 beats, follow your teacher."), ex: ex(J6MAD, "قُلْ يَا أَيُّهَا") }] },
     hold(2, J2MAD[0], "mad", T("Tarik bacaan qoola 2 ketukan: tahan tombolnya!", "Stretch qaala for 2 beats: hold the button!")),

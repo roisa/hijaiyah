@@ -614,7 +614,7 @@
           mistakes++;
           var qKey = String(idx);                            // a step (with all its rounds) costs at most one heart
           if (boss && lostFor[qKey]) return;                // at most one heart per question
-          if (boss) { lostFor[qKey] = 1; hearts--; drawHearts(); hz.classList.add("shake"); setTimeout(function () { hz.classList.remove("shake"); }, 450); if (hearts <= 0) { runId++; A.fx.lose(); failed(lv); } }
+          if (boss && hearts > 0) { lostFor[qKey] = 1; hearts--; drawHearts(); hz.classList.add("shake"); setTimeout(function () { hz.classList.remove("shake"); }, 450); if (hearts === 0) { setTimeout(function () { if (ctx.alive()) mo("pose-12", t("heartsOut")); }, 700); } }   // no sad restart: the test carries on, the misses come back in the replay and in Murajaah
         },
         mo: mo
       };
@@ -646,7 +646,7 @@
         show(); return;
       }
       runId++;
-      var stars = finalStars != null ? finalStars : boss ? hearts : (mistakes <= 1 ? 3 : mistakes <= 4 ? 2 : 1);
+      var stars = finalStars != null ? finalStars : boss ? Math.max(1, hearts) : (mistakes <= 1 ? 3 : mistakes <= 4 ? 2 : 1);
       if (opts.onDone) return opts.onDone(stars);
       var before = { mistakes: mistakes, total: S.totalStars(), streak: S.get().streak.n, streakDay: S.get().streak.last, worldDone: HJ.worlds[lv.w - 1].levels.filter(function (l) { return S.get().stars[l.id]; }).length,
         missions: Object.keys((S.get().daily || {}).done || {}).length };
@@ -733,23 +733,31 @@
   /* ---------- daily review ---------- */
   function startDaily() {
     var st = S.get(), done = HJ.allLevels().filter(function (l) { return st.stars[l.id]; });
-    var pool = [];
+    var pool = [], U = HJ.util;
     done.forEach(function (l) {
       if (l.kind === "letters") l.letters.forEach(function (k) { pool.push(HJ.syl(k, l.v || "a")); });
-      else if (l.items) pool = pool.concat(l.items.slice(0, 6));
+      else if (l.items) pool = pool.concat(U.shuffle(l.items.filter(function (x) { return !x.quran; })).slice(0, 6));
     });
     if (pool.length < 4) pool = pool.concat(["alif", "ba", "ta", "tsa"].map(function (k) { return HJ.syl(k, "a"); }));
-    var seen = {}; pool = HJ.util.shuffle(pool).filter(function (x) { if (seen[x.ar]) return false; seen[x.ar] = 1; return true; }).slice(0, 14);
-    var U = HJ.util, lv = { id: "daily", kind: "daily", w: 1 };
-    function chainOf(n) { return HJ.chain(U.shuffle(pool).slice(0, n)); }
+    // what the child got wrong lately comes first (up to 7), until it is right on 2 different days
+    var weak = S.weak(14).filter(function (x) { return x.au || x.ar; }).slice(0, 7).map(function (x) { return { ar: x.ar, au: x.au || x.ar, k: x.k, v: x.v, tr: x.tr }; });
+    var seen = {};
+    function uniq(x) { if (seen[x.ar]) return false; seen[x.ar] = 1; return true; }
+    weak = weak.filter(uniq);
+    pool = weak.concat(U.shuffle(pool).filter(uniq).slice(0, Math.max(7, 14 - weak.length)));
+    var missBefore = S.missToday(), lv = { id: "daily", kind: "daily", w: 1 };
+    // n items with the weak ones first (each weak item shows up again and again in the round)
+    function some(n) { var w = U.shuffle(weak).slice(0, Math.ceil(n / 2)); return U.shuffle(w.concat(U.shuffle(pool.filter(function (x) { return w.indexOf(x) < 0; })).slice(0, n - w.length))); }
+    function chainOf(n) { return HJ.chain(some(n)); }
     var steps = [
       { type: "intro", mo: "pose-12", say: { id: "Murajaah! Kita ulang yang sudah {k} pelajari.", en: "Review! Let's repeat what {k} has learned." } },
       { type: "train", item: chainOf(4) },
-      { type: "bridge", rounds: [0, 1, 2, 3].map(function () { var q = U.pick(pool); return { q: q, options: U.shuffle([q].concat(U.shuffle(pool.filter(function (x) { return x.ar !== q.ar; })).slice(0, 2))) }; }) },
-      { type: "match", pairs: U.shuffle(pool).slice(0, 4).map(function (x) { return [x, { ar: x.ar, au: x.au, soundOnly: 1 }]; }) },
+      { type: "bridge", rounds: some(4).map(function (q) { return { q: q, options: U.shuffle([q].concat(U.shuffle(pool.filter(function (x) { return x.ar !== q.ar; })).slice(0, 2))) }; }) },
+      { type: "match", pairs: some(4).map(function (x) { return [x, { ar: x.ar, au: x.au, soundOnly: 1 }]; }) },
       { type: "train", item: chainOf(4) }
     ];
     runLevel(lv, { steps: steps, onExit: home, onDone: function () {
+      S.reviewed(weak, missBefore);
       var t0 = today();
       if (st.streak.last !== t0) { S.finish("_daily", 0); delete st.stars._daily; var i = st.stickers.indexOf("_daily"); if (i >= 0) st.stickers.splice(i, 1); st.plays--; }
       HJ.mission("review");
